@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Batalla de las Hermenéuticas — EF Colombia</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Source Serif 4',Georgia,serif;background:#f9f8f5;color:#1a1a18;min-height:100vh}
+
+:root{
+  --lb:#1D9E75;--lb-l:#E1F5EE;--lb-d:#085041;
+  --cg:#BA7517;--cg-l:#FAEEDA;--cg-d:#412402;
+  --pb:#534AB7;--pb-l:#EEEDFE;--pb-d:#26215C;
+  --ms:#993C1D;--ms-l:#FAECE7;--ms-d:#4A1B0C;
+  --bg:#f9f8f5;--card:#fff;--border:#e0ddd5;--border2:#c8c5bb;
+  --text:#1a1a18;--text2:#5c5b56;--text3:#9c9a92;
+  --radius:12px;--radius-sm:8px;
+}
+
+@media(prefers-color-scheme:dark){
+  :root{--bg:#181816;--card:#242420;--border:#38382e;--border2:#50504a;--text:#e8e6de;--text2:#9c9a92;--text3:#68675e}
+}
+
+.wrap{max-width:560px;margin:0 auto;padding:1.5rem 1rem 3rem}
+.screen{display:none}.screen.active{display:block}
+
+/* TYPOGRAPHY */
+.t-xl{font-family:'Playfair Display',Georgia,serif;font-size:26px;font-weight:900;color:var(--text);line-height:1.2}
+.t-lg{font-family:'Playfair Display',Georgia,serif;font-size:20px;font-weight:700;color:var(--text)}
+.t-md{font-size:15px;font-weight:600;color:var(--text)}
+.t-sm{font-size:13px;color:var(--text2);line-height:1.6}
+.t-xs{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--text3)}
+.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt20{margin-top:20px}.mt24{margin-top:24px}
+hr{border:none;border-top:.5px solid var(--border);margin:16px 0}
+
+/* CARDS */
+.card{border:.5px solid var(--border);border-radius:var(--radius);padding:16px;background:var(--card)}
+.card-muted{border:.5px solid var(--border);border-radius:var(--radius);padding:14px;background:var(--bg)}
+
+/* BUTTONS */
+.btn{width:100%;padding:13px;font-family:'Source Serif 4',Georgia,serif;font-size:14px;border:.5px solid var(--border2);border-radius:var(--radius-sm);background:var(--card);color:var(--text);cursor:pointer;transition:all .15s;display:block}
+.btn:hover:not(:disabled){background:var(--bg)}
+.btn-primary{background:var(--text)!important;color:var(--bg)!important;border-color:var(--text)!important;font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:15px}
+.btn-primary:hover:not(:disabled){opacity:.85}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+
+/* INPUT */
+.inp{width:100%;padding:11px 14px;font-family:'Source Serif 4',Georgia,serif;font-size:14px;border:.5px solid var(--border2);border-radius:var(--radius-sm);background:var(--card);color:var(--text)}
+.inp:focus{outline:2px solid var(--lb);outline-offset:1px}
+label.lbl{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--text3);margin-bottom:6px}
+
+/* CHAR GRID */
+.char-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 16px}
+.char-card{border:1.5px solid var(--border);border-radius:var(--radius);padding:14px 12px 12px;cursor:pointer;transition:all .15s;background:var(--card);position:relative;overflow:hidden}
+.char-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.char-card.lb::before{background:var(--lb)}.char-card.cg::before{background:var(--cg)}
+.char-card.pb::before{background:var(--pb)}.char-card.ms::before{background:var(--ms)}
+.char-card:hover{transform:translateY(-1px)}
+.char-card.lb:hover,.char-card.lb.sel{border-color:var(--lb);background:var(--lb-l)}
+.char-card.cg:hover,.char-card.cg.sel{border-color:var(--cg);background:var(--cg-l)}
+.char-card.pb:hover,.char-card.pb.sel{border-color:var(--pb);background:var(--pb-l)}
+.char-card.ms:hover,.char-card.ms.sel{border-color:var(--ms);background:var(--ms-l)}
+.char-card.lb.sel{box-shadow:0 0 0 3px rgba(29,158,117,.2)}
+.char-card.cg.sel{box-shadow:0 0 0 3px rgba(186,117,23,.2)}
+.char-card.pb.sel{box-shadow:0 0 0 3px rgba(83,74,183,.2)}
+.char-card.ms.sel{box-shadow:0 0 0 3px rgba(153,60,29,.2)}
+.c-avatar{font-size:28px;margin-bottom:7px;display:block}
+.c-name{font-family:'Playfair Display',Georgia,serif;font-size:14px;font-weight:700;color:var(--text);margin-bottom:2px}
+.c-origin{font-size:11px;color:var(--text2);font-style:italic;margin-bottom:7px}
+.c-desc{font-size:12px;color:var(--text2);line-height:1.45}
+.c-badge{display:inline-block;font-size:10px;font-weight:600;padding:2px 9px;border-radius:20px;margin-top:7px;color:#fff}
+.char-card.lb .c-badge{background:var(--lb)}.char-card.cg .c-badge{background:var(--cg)}
+.char-card.pb .c-badge{background:var(--pb)}.char-card.ms .c-badge{background:var(--ms)}
+
+/* PLAYER BAR */
+.player-bar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:var(--radius-sm);border:.5px solid var(--border);margin-bottom:14px}
+.player-bar.lb{background:var(--lb-l);border-color:var(--lb)}
+.player-bar.cg{background:var(--cg-l);border-color:var(--cg)}
+.player-bar.pb{background:var(--pb-l);border-color:var(--pb)}
+.player-bar.ms{background:var(--ms-l);border-color:var(--ms)}
+
+/* HP BARS */
+.hp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.hp-wrap{border:.5px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px 8px;background:var(--bg)}
+.hp-label{font-size:11px;font-weight:500;color:var(--text2);margin-bottom:6px;display:flex;justify-content:space-between}
+.hp-track{height:5px;background:var(--border);border-radius:3px;overflow:hidden}
+.hp-fill{height:100%;border-radius:3px;transition:width .5s ease}
+.hp-fill.lb{background:var(--lb)}.hp-fill.cg{background:var(--cg)}
+.hp-fill.pb{background:var(--pb)}.hp-fill.ms{background:var(--ms)}
+.hp-fill.enemy{background:#E24B4A}
+
+/* SCENARIO */
+.scenario-box{border:.5px solid var(--border);border-radius:var(--radius);padding:16px;background:var(--card);margin-bottom:14px}
+.s-tag{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--text3);margin-bottom:8px;display:block}
+.s-q{font-size:14px;color:var(--text);line-height:1.65;font-style:italic}
+
+/* ACTIONS */
+.actions-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.action-btn{border:1px solid var(--border);border-radius:var(--radius-sm);padding:11px 10px;background:var(--card);cursor:pointer;text-align:left;transition:all .13s;font-family:'Source Serif 4',Georgia,serif}
+.action-btn:hover:not(:disabled){border-color:var(--border2);background:var(--bg)}
+.action-btn:disabled{opacity:.35;cursor:not-allowed}
+.a-type{font-size:10px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px;display:block}
+.a-type.atk{color:#E24B4A}.a-type.spc{color:#534AB7}.a-type.def{color:#1D9E75}
+.a-text{font-size:12px;color:var(--text);line-height:1.4}
+
+/* RESULTS */
+.result-box{border-radius:var(--radius);padding:13px 15px;margin-bottom:10px;border:.5px solid var(--border)}
+.result-box.hit{background:#EAF3DE;border-color:#639922}
+.result-box.miss{background:#FCEBEB;border-color:#A32D2D}
+.result-box.spc{background:#EEEDFE;border-color:#534AB7}
+.r-title{font-family:'Playfair Display',Georgia,serif;font-size:15px;font-weight:700;margin-bottom:5px}
+.result-box.hit .r-title{color:#3B6D11}
+.result-box.miss .r-title{color:#791F1F}
+.result-box.spc .r-title{color:#3C3489}
+.r-fb{font-size:12px;color:var(--text2);line-height:1.5}
+.r-pts{font-size:20px;font-weight:700;font-family:'Playfair Display',Georgia,serif;margin-top:7px}
+.result-box.hit .r-pts{color:#3B6D11}
+.result-box.miss .r-pts{color:#791F1F}
+.result-box.spc .r-pts{color:#3C3489}
+
+/* ENEMY */
+.enemy-box{border:.5px solid rgba(226,75,74,.25);border-radius:var(--radius);padding:13px 15px;background:#FCEBEB;margin-bottom:10px}
+.e-label{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#A32D2D;margin-bottom:5px}
+.e-text{font-size:12px;color:#501313;line-height:1.5}
+
+/* PROGRESS DOTS */
+.dots{display:flex;gap:5px;justify-content:center;margin-bottom:12px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--border);transition:background .3s}
+.dot.done{background:var(--lb)}.dot.cur{background:var(--text)}
+
+/* ROUND ROW */
+.round-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+
+/* FORM SUBMISSION */
+.form-section{background:var(--bg);border:.5px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:14px}
+.form-label{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--text3);margin-bottom:6px;display:block}
+
+/* LEADERBOARD (final) */
+.lb-row{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:var(--radius-sm);border:.5px solid var(--border);background:var(--card);margin-bottom:8px}
+.lb-rank{font-family:'Playfair Display',Georgia,serif;font-size:18px;font-weight:700;color:var(--text2);min-width:28px;text-align:center}
+.lb-score{font-family:'Playfair Display',Georgia,serif;font-size:18px;font-weight:700;color:var(--text)}
+
+/* INTRO STEPS */
+.step-badge{display:inline-block;background:var(--text);color:var(--bg);border-radius:50%;width:22px;height:22px;font-size:12px;font-weight:700;text-align:center;line-height:22px;margin-right:6px;flex-shrink:0}
+.step-row{display:flex;align-items:flex-start;gap:8px;margin-bottom:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ═══ REGISTRO ═══ -->
+<div class="screen active" id="s-reg">
+  <div class="t-xl mt8">La Batalla de las<br>Hermenéuticas</div>
+  <p class="t-sm mt8" style="margin-bottom:6px;font-style:italic">Debate académico · Educación Física en Colombia</p>
+  <p class="t-sm" style="margin-bottom:20px">Gallo Cadavid, L. E. — <em>Cuatro Hermenéuticas de la EF en Colombia</em></p>
+
+  <div class="card-muted" style="margin-bottom:16px">
+    <p class="t-xs" style="margin-bottom:10px">Cómo funciona</p>
+    <div class="step-row"><span class="step-badge">1</span><span class="t-sm">Ingresa tu nombre y elige tu teórico</span></div>
+    <div class="step-row"><span class="step-badge">2</span><span class="t-sm">Responde 5 escenarios reales del aula colombiana con los argumentos de tu hermenéutica</span></div>
+    <div class="step-row"><span class="step-badge">3</span><span class="t-sm">Al final comparte tu puntaje con el profesor según las instrucciones de la tarea</span></div>
+  </div>
+
+  <label class="lbl" for="reg-name">Tu nombre completo</label>
+  <input class="inp" id="reg-name" placeholder="Ej: María García López" maxlength="40">
+
+  <p class="t-xs mt16" style="margin-bottom:8px">Elige tu teórico</p>
+  <div class="char-grid">
+    <div class="char-card lb" onclick="selChar('lb')">
+      <span class="c-avatar">🧠</span>
+      <div class="c-name">Jean Le Boulch</div>
+      <div class="c-origin">Francia · 1924–2001</div>
+      <div class="c-desc">La educación ocurre a través del movimiento. El cuerpo y la mente son una unidad psicosomática.</div>
+      <span class="c-badge">Psicokinética</span>
+    </div>
+    <div class="char-card cg" onclick="selChar('cg')">
+      <span class="c-avatar">⚽</span>
+      <div class="c-name">José M. Cagigal</div>
+      <div class="c-origin">España · 1928–1983</div>
+      <div class="c-desc">El deporte educa. La práctica deportiva desarrolla valores humanos: voluntad, carácter, intrepidez.</div>
+      <span class="c-badge">Deporte educativo</span>
+    </div>
+    <div class="char-card pb" onclick="selChar('pb')">
+      <span class="c-avatar">🔬</span>
+      <div class="c-name">Pierre Parlebas</div>
+      <div class="c-origin">Francia · 1934–</div>
+      <div class="c-desc">La conducta motriz —no el movimiento— es el objeto de la EF. La lógica interna del juego colectivo.</div>
+      <span class="c-badge">Praxiología motriz</span>
+    </div>
+    <div class="char-card ms" onclick="selChar('ms')">
+      <span class="c-avatar">🌀</span>
+      <div class="c-name">Manuel Sergio</div>
+      <div class="c-origin">Portugal · 1933–</div>
+      <div class="c-desc">Corte epistemológico total. La EF es un paradigma obsoleto: bienvenida la Ciencia de la Motricidad Humana.</div>
+      <span class="c-badge">Motricidad humana</span>
+    </div>
+  </div>
+
+  <button class="btn btn-primary" id="start-btn" onclick="startGame()" disabled>Comenzar el debate</button>
+</div>
+
+<!-- ═══ JUEGO ═══ -->
+<div class="screen" id="s-game">
+  <div class="round-row">
+    <span class="t-xs" id="g-round">Ronda 1 de 5</span>
+    <span class="t-lg" id="g-score">0 pts</span>
+  </div>
+  <div class="dots" id="g-dots"></div>
+
+  <div class="player-bar" id="g-bar">
+    <span id="g-av" style="font-size:20px"></span>
+    <div>
+      <div style="font-size:14px;font-weight:500;color:var(--text)" id="g-pname"></div>
+      <div style="font-size:11px;color:var(--text2)" id="g-theory"></div>
+    </div>
+  </div>
+
+  <div class="hp-grid" id="g-hp"></div>
+
+  <div class="scenario-box">
+    <span class="s-tag" id="g-tag"></span>
+    <p class="s-q" id="g-q"></p>
+  </div>
+
+  <p class="t-xs" style="margin-bottom:8px">¿Cómo responde tu teórico?</p>
+  <div class="actions-grid" id="g-actions"></div>
+  <div id="g-result"></div>
+</div>
+
+<!-- ═══ FIN ═══ -->
+<div class="screen" id="s-end">
+  <div class="t-xl mt8" id="e-title"></div>
+  <p class="t-sm mt8" id="e-sub" style="font-style:italic;margin-bottom:20px"></p>
+
+  <div class="card-muted" style="text-align:center;padding:24px;margin-bottom:16px">
+    <div style="font-family:'Playfair Display',Georgia,serif;font-size:56px;font-weight:900;color:var(--text)" id="e-score"></div>
+    <div class="t-xs">puntos finales</div>
+    <div class="t-sm mt8" id="e-charname"></div>
+  </div>
+
+  <!-- RESUMEN DE RONDAS -->
+  <p class="t-xs" style="margin-bottom:10px">Resumen del debate</p>
+  <div id="e-summary" style="margin-bottom:16px"></div>
+
+  <!-- PARA ENTREGAR AL PROFESOR -->
+  <div class="form-section">
+    <p class="t-xs" style="margin-bottom:10px">📋 Para entregar al profesor</p>
+    <p class="t-sm" style="margin-bottom:12px">Copia este código de resultado y pégalo en la tarea de Google Classroom:</p>
+    <div style="background:var(--card);border:.5px solid var(--border2);border-radius:var(--radius-sm);padding:12px;font-family:monospace;font-size:12px;word-break:break-all;color:var(--text);margin-bottom:10px;cursor:pointer" id="result-code" onclick="copyCode()"></div>
+    <button class="btn" onclick="copyCode()" id="copy-btn">Copiar código de resultado</button>
+  </div>
+
+  <div class="card-muted" style="margin-bottom:16px">
+    <p class="t-xs" style="margin-bottom:8px">Para reflexionar en clase</p>
+    <p style="font-size:13px;color:var(--text);line-height:1.65" id="e-reflection"></p>
+  </div>
+
+  <button class="btn btn-primary mt8" onclick="restart()">Jugar de nuevo con otro teórico</button>
+</div>
+
+</div>
+
+<script>
+// ─────────────────────────────────────────────
+// DATA
+// ─────────────────────────────────────────────
+const CHARS = {
+  lb:{id:'lb',name:'Le Boulch',full:'Jean Le Boulch',avatar:'🧠',theory:'Psicokinética'},
+  cg:{id:'cg',name:'Cagigal',full:'José M. Cagigal',avatar:'⚽',theory:'Deporte educativo'},
+  pb:{id:'pb',name:'Parlebas',full:'Pierre Parlebas',avatar:'🔬',theory:'Praxiología motriz'},
+  ms:{id:'ms',name:'Sergio',full:'Manuel Sergio',avatar:'🌀',theory:'Motricidad humana'},
+};
+
+const ROUNDS = [
+  {
+    tag:'Escenario 1 · La clase en el colegio',
+    q:'Un colegio público de Medellín tiene 45 estudiantes por clase y sin cancha cubierta. El rector pregunta: ¿para qué sirve la EF más allá de "hacer ejercicio"? ¿Cuál es el argumento de tu teórico?',
+    actions:[
+      {type:'spc',label:'★ Golpe maestro',text:'La motricidad humana es una ciencia que educa a la persona en su totalidad, superando el dualismo cuerpo-mente',pts:45,res:'spc',fb:'¡Impacto máximo! Posicionar la EF como ciencia epistemológicamente fundamentada convence a directivos exigentes.'},
+      {type:'atk',label:'⚔ Argumento',text:'La EF desarrolla la persona integral a través de la unidad cuerpo-mente en movimiento',pts:30,res:'hit',fb:'Argumento sólido desde la psicokinética. El movimiento como dispositivo educativo aplica en cualquier espacio.'},
+      {type:'atk',label:'⚔ Argumento',text:'La conducta motriz revela la personalidad completa del estudiante en situaciones sociomotrices reales',pts:25,res:'hit',fb:'Buen punto de Parlebas. La EF como pedagogía de conductas motrices tiene base científica comprobable.'},
+      {type:'def',label:'◈ Defensa',text:'El deporte desarrolla valores como voluntad y carácter en los jóvenes colombianos',pts:-10,res:'miss',fb:'Demasiado vago. ¿Qué deporte? ¿Cómo mides esos valores con 45 estudiantes sin cancha? Argumento insuficiente.'},
+    ],
+    enemy:'El rector responde: "Sin instalaciones, cualquier teoría es palabrería." Tu adversario anota con el pragmatismo.',
+    eDmg:18,
+  },
+  {
+    tag:'Escenario 2 · El debate curricular',
+    q:'El Ministerio propone reducir la EF a 2 horas semanales y fusionarla con "recreación". Debes defenderla ante el Comité Técnico Nacional. ¿Cuál es tu argumento más poderoso?',
+    actions:[
+      {type:'spc',label:'★ Golpe maestro',text:'La Praxiología motriz da a la EF un objeto científico propio: la conducta motriz. No es recreación, es una ciencia autónoma',pts:50,res:'spc',fb:'¡Golpe definitivo! La autonomía científica de la EF frente a "recreación" es el argumento más sólido ante un comité técnico.'},
+      {type:'atk',label:'⚔ Argumento',text:'El movimiento es fundamental para el desarrollo autónomo de la persona en la vida social',pts:28,res:'hit',fb:'Válido desde Le Boulch. La EF como formadora de autonomía personal tiene peso pedagógico comprobable.'},
+      {type:'def',label:'◈ Defensa',text:'Colombia necesita más deportistas; recortar la EF afecta el talento deportivo nacional',pts:-15,res:'miss',fb:'Error estratégico. Confundes deporte-espectáculo con deporte educativo, justo lo que Cagigal diferenciaba. Golpe en tu contra.'},
+      {type:'atk',label:'⚔ Argumento',text:'La EF como Motricidad Humana es un nuevo paradigma que supera la mera recreación y la gimnasia tradicional',pts:22,res:'hit',fb:'La propuesta de Sergio es audaz. Un nuevo paradigma diferencia claramente la EF de la simple recreación.'},
+    ],
+    enemy:'El técnico contraataca: "La recreación también forma valores. ¿Por qué necesitamos asignatura separada?" Punto al adversario.',
+    eDmg:15,
+  },
+  {
+    tag:'Escenario 3 · El aula dividida',
+    q:'Dos estudiantes discuten: uno dice que el fútbol es lo único válido en EF, el otro prefiere yoga y expresión corporal. Ambos te preguntan quién tiene razón. ¿Cómo responde tu hermenéutica?',
+    actions:[
+      {type:'spc',label:'★ Golpe maestro',text:'Los dos son válidos: el fútbol es sociomotriz (con adversarios), el yoga es psicomotriz (sin interacción). Son lógicas internas distintas',pts:55,res:'spc',fb:'¡Maestría de Parlebas! La distinción lógica interna / situación motriz resuelve el debate con precisión científica.'},
+      {type:'atk',label:'⚔ Argumento',text:'Ambas actividades desarrollan la unidad psicosomática; el yoga potencia más la conciencia corporal interna',pts:30,res:'hit',fb:'Respuesta equilibrada desde Le Boulch. La psicomotricidad valida ambas sin privilegiar ninguna arbitrariamente.'},
+      {type:'atk',label:'⚔ Argumento',text:'Ambas son prácticas corporales válidas si trascienden el dualismo cuerpo-mente hacia la motricidad humana',pts:22,res:'hit',fb:'La perspectiva de Sergio es integradora. El corte epistemológico permite incluir ambas desde la motricidad.'},
+      {type:'def',label:'◈ Defensa',text:'El fútbol tiene más valores educativos: trabajo en equipo, disciplina, superación colectiva',pts:-20,res:'miss',fb:'Respuesta sesgada. Privilegiar un deporte sin base teórica debilita tu posición académica gravemente.'},
+    ],
+    enemy:'Un colega interviene: "Con ese nivel de teoría, los chicos se aburren. Solo quieren moverse." El pragmatismo cotidiano golpea fuerte.',
+    eDmg:22,
+  },
+  {
+    tag:'Escenario 4 · La crítica al adversario',
+    q:'En el Congreso Nacional de EF, debes criticar a otro teórico de forma fundamentada. Tu adversario acaba de presentar. ¿Cuál es tu crítica más efectiva?',
+    actions:[
+      {type:'spc',label:'★ Golpe maestro',text:'La psicomotricidad se concentra en el individuo aislado e ignora la dimensión social de la conducta motriz',pts:45,res:'spc',fb:'¡Golpe exacto! Esta es la crítica real que Parlebas le hizo a Le Boulch: el individuo no existe sin el otro en el juego.'},
+      {type:'atk',label:'⚔ Argumento',text:'El deporte educativo carece de objeto científico preciso: confunde movimiento con conducta motriz',pts:35,res:'hit',fb:'Crítica técnica valiosa. La distinción movimiento/motricidad/conducta motriz es el núcleo del debate entre estas escuelas.'},
+      {type:'atk',label:'⚔ Argumento',text:'Su método aplica bien en la infancia, pero no ofrece respuestas para la EF en la adolescencia y la vejez',pts:25,res:'hit',fb:'Crítica biográficamente fundada: Cagigal rechazó la psicomotricidad precisamente por su énfasis en la infancia.'},
+      {type:'def',label:'◈ Defensa',text:'Su teoría está superada; es del siglo XX y no responde a los retos educativos actuales',pts:-25,res:'miss',fb:'Ataque débil. Criticar por antigüedad sin argumentos teóricos es un error de lógica académica. Contraataque garantizado.'},
+    ],
+    enemy:'El adversario responde: "Tu teoría es más compleja que la realidad. Los docentes en campo no tienen tiempo para epistemología."',
+    eDmg:18,
+  },
+  {
+    tag:'Escenario 5 · El argumento final',
+    q:'Ronda decisiva. El jurado pregunta directamente: ¿por qué debe adoptarse tu hermenéutica como base para la EF en Colombia? Tienes un solo argumento.',
+    actions:[
+      {type:'spc',label:'★ Golpe maestro',text:'Porque reconoce la motricidad humana como totalidad compleja que supera el dualismo y abre la EF a todas las ciencias humanas',pts:60,res:'spc',fb:'¡Argumento definitivo! El corte epistemológico como superación —no rechazo— de lo anterior es el más poderoso para Colombia.'},
+      {type:'atk',label:'⚔ Argumento',text:'Porque tiene objeto científico preciso (conducta motriz) y método riguroso (lógica interna de situaciones motrices)',pts:40,res:'hit',fb:'Argumento sólido. La cientificidad de la Praxiología es un punto fuerte frente a sistemas más filosóficos.'},
+      {type:'atk',label:'⚔ Argumento',text:'Porque el deporte educativo ya está en los patios colombianos y tiene implementación masiva comprobable',pts:20,res:'hit',fb:'Argumento pragmático válido, aunque débil teóricamente. El contexto importa, pero la base científica también.'},
+      {type:'def',label:'◈ Defensa',text:'Porque la psicokinética es la única que integra lo cognitivo y lo afectivo en el aprendizaje motor',pts:-10,res:'miss',fb:'Argumento demasiado estrecho para el cierre. Las otras hermenéuticas también integran múltiples dimensiones.'},
+    ],
+    enemy:'El jurado cierra: "Todas las hermenéuticas tienen valor. El reto colombiano es comprender por qué coexisten, no elegir una." Empate conceptual.',
+    eDmg:10,
+  },
+];
+
+const REFLECTIONS = {
+  lb:'Le Boulch abandonó la EF oficial porque los programas los hacían políticos, no educadores. Su frustración se convirtió en la psicokinética. En Colombia esa tensión sigue viva.',
+  cg:'Cagigal distinguió el "deporte-praxis" (educativo) del "deporte-espectáculo". Esa distinción es clave para entender qué EF queremos en los colegios colombianos.',
+  pb:'Parlebas confesó que no sabía responder bien a sus estudiantes. Esa honestidad lo llevó a crear la Praxiología. A veces no saber es el inicio real del conocimiento.',
+  ms:'Sergio propuso un "corte epistemológico" total: no reformar la EF sino crear una nueva ciencia. Radical, pero eso es lo que hace avanzar los campos del saber.',
+};
+
+// ─────────────────────────────────────────────
+// STATE
+// ─────────────────────────────────────────────
+let myName='', myChar='', selChar_id='';
+let curRound=0, myScore=0, myHP=100, eHP=100, phase='action';
+let roundLog=[];
+
+// ─────────────────────────────────────────────
+// UI
+// ─────────────────────────────────────────────
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
+
+function selChar(c){
+  selChar_id=c;
+  document.querySelectorAll('.char-card').forEach(el=>el.classList.remove('sel'));
+  document.querySelector('.char-card.'+c).classList.add('sel');
+  checkReady();
+}
+document.getElementById('reg-name').addEventListener('input',checkReady);
+function checkReady(){
+  const n=document.getElementById('reg-name').value.trim();
+  document.getElementById('start-btn').disabled=!(n&&selChar_id);
+}
+
+function startGame(){
+  myName=document.getElementById('reg-name').value.trim();
+  myChar=selChar_id;
+  curRound=0; myScore=0; myHP=100; eHP=100; phase='action'; roundLog=[];
+  show('s-game');
+  loadRound();
+}
+
+function loadRound(){
+  const r=ROUNDS[curRound];
+  const ch=CHARS[myChar];
+  phase='action';
+
+  document.getElementById('g-round').textContent=`Ronda ${curRound+1} de ${ROUNDS.length}`;
+  document.getElementById('g-score').textContent=myScore+' pts';
+  document.getElementById('g-dots').innerHTML=ROUNDS.map((_,i)=>`<div class="dot${i<curRound?' done':i===curRound?' cur':''}"></div>`).join('');
+
+  const bar=document.getElementById('g-bar');
+  bar.className='player-bar '+myChar;
+  document.getElementById('g-av').textContent=ch.avatar;
+  document.getElementById('g-pname').textContent=myName;
+  document.getElementById('g-theory').textContent=ch.theory;
+
+  renderHP();
+
+  document.getElementById('g-tag').textContent=r.tag;
+  document.getElementById('g-q').textContent=r.q;
+  document.getElementById('g-actions').innerHTML=r.actions.map((a,i)=>`
+    <button class="action-btn" onclick="choose(${i})">
+      <span class="a-type ${a.type}">${a.label}</span>
+      <div class="a-text">${a.text}</div>
+    </button>
+  `).join('');
+  document.getElementById('g-result').innerHTML='';
+}
+
+function renderHP(){
+  document.getElementById('g-hp').innerHTML=`
+    <div class="hp-wrap">
+      <div class="hp-label"><span>${CHARS[myChar].name}</span><span>${myHP}%</span></div>
+      <div class="hp-track"><div class="hp-fill ${myChar}" style="width:${myHP}%"></div></div>
+    </div>
+    <div class="hp-wrap">
+      <div class="hp-label"><span>Adversario</span><span>${eHP}%</span></div>
+      <div class="hp-track"><div class="hp-fill enemy" style="width:${eHP}%"></div></div>
+    </div>`;
+}
+
+function choose(idx){
+  if(phase!=='action') return;
+  phase='result';
+  document.querySelectorAll('.action-btn').forEach(b=>b.disabled=true);
+
+  const a=ROUNDS[curRound].actions[idx];
+  let pts=a.pts;
+
+  if(a.res==='spc'||a.res==='hit'){
+    eHP=Math.max(0,eHP-Math.abs(pts));
+    myScore+=Math.abs(pts);
+  } else {
+    myHP=Math.max(0,myHP+pts);
+    myScore=Math.max(0,myScore+pts);
+  }
+
+  renderHP();
+  document.getElementById('g-score').textContent=myScore+' pts';
+  roundLog.push({round:curRound+1,action:a.text,result:a.res,pts:a.pts,fb:a.fb});
+
+  const cls=a.res==='spc'?'spc':a.res==='hit'?'hit':'miss';
+  const title=a.res==='spc'?'¡Golpe maestro!':a.res==='hit'?'¡Argumento sólido!':'Argumento débil';
+  const ptsStr=(pts>0?'+':'')+pts;
+
+  document.getElementById('g-result').innerHTML=`
+    <div class="result-box ${cls}">
+      <div class="r-title">${title}</div>
+      <div class="r-fb">${a.fb}</div>
+      <div class="r-pts">${ptsStr} pts</div>
+    </div>
+    <button class="btn mt8" onclick="enemyTurn()">Ver contraataque →</button>`;
+}
+
+function enemyTurn(){
+  if(phase!=='result') return;
+  phase='enemy';
+  const r=ROUNDS[curRound];
+  myHP=Math.max(0,myHP-r.eDmg);
+  myScore=Math.max(0,myScore-Math.floor(r.eDmg/2));
+  renderHP();
+  document.getElementById('g-score').textContent=myScore+' pts';
+
+  const area=document.getElementById('g-result');
+  const old=area.querySelector('.btn');
+  if(old)old.remove();
+  area.innerHTML+=`
+    <div class="enemy-box">
+      <div class="e-label">⚡ Contraataque — ${r.eDmg} puntos</div>
+      <div class="e-text">${r.enemy}</div>
+    </div>
+    <button class="btn mt8" onclick="nextRound()">${curRound<ROUNDS.length-1?'Siguiente ronda →':'Ver resultado final →'}</button>`;
+}
+
+function nextRound(){
+  curRound++;
+  if(curRound>=ROUNDS.length||myHP<=0){ endGame(); } else { loadRound(); }
+}
+
+function endGame(){
+  show('s-end');
+  const ch=CHARS[myChar];
+
+  let title,sub;
+  if(myScore>=200){title='¡Hermenéutica dominante!';sub=`${ch.full} arrasó el debate. Tu comprensión de la ${ch.theory} es sólida y aplicable al aula colombiana.`;}
+  else if(myScore>=130){title='Debate bien argumentado';sub=`${ch.full} defendió su postura con consistencia. Algunos argumentos necesitan más profundidad teórica.`;}
+  else if(myScore>=70){title='Debate en construcción';sub=`Tu comprensión de la ${ch.theory} es básica. Revisa los argumentos donde fallaste.`;}
+  else{title='El adversario venció';sub=`La ${ch.theory} es compleja. Revisa las críticas donde fallaste para comprender mejor a ${ch.name}.`;}
+
+  document.getElementById('e-title').textContent=title;
+  document.getElementById('e-sub').textContent=sub;
+  document.getElementById('e-score').textContent=myScore;
+  document.getElementById('e-charname').textContent=ch.avatar+' '+ch.full+' · '+ch.theory;
+  document.getElementById('e-reflection').textContent=REFLECTIONS[myChar];
+
+  // Summary
+  document.getElementById('e-summary').innerHTML=roundLog.map(l=>{
+    const cls=l.result==='spc'?'spc':l.result==='hit'?'hit':'miss';
+    const icon=l.result==='spc'?'★':l.result==='hit'?'✓':'✗';
+    const color=l.result==='spc'?'#534AB7':l.result==='hit'?'#3B6D11':'#791F1F';
+    const ptStr=(l.pts>0?'+':'')+l.pts;
+    return `<div style="display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:.5px solid var(--border);border-radius:8px;background:var(--card);margin-bottom:8px">
+      <span style="font-size:16px;color:${color};font-weight:700;min-width:16px">${icon}</span>
+      <div style="flex:1">
+        <div style="font-size:11px;color:var(--text3);margin-bottom:2px">Ronda ${l.round}</div>
+        <div style="font-size:12px;color:var(--text);line-height:1.4;font-style:italic;margin-bottom:4px">"${l.action}"</div>
+        <div style="font-size:11px;color:var(--text2)">${l.fb}</div>
+      </div>
+      <span style="font-size:13px;font-weight:700;color:${color};white-space:nowrap">${ptStr}</span>
+    </div>`;
+  }).join('');
+
+  // Result code for teacher
+  const ts=new Date().toISOString().slice(0,16).replace('T',' ');
+  const code=btoa(JSON.stringify({
+    nombre:myName,
+    teorico:ch.full,
+    hermeneutica:ch.theory,
+    puntaje:myScore,
+    hp:myHP,
+    rondas:roundLog.map(r=>({r:r.round,pts:r.pts,ok:r.result!=='miss'})),
+    fecha:ts,
+  }));
+  document.getElementById('result-code').textContent=code;
+}
+
+function copyCode(){
+  const code=document.getElementById('result-code').textContent;
+  navigator.clipboard.writeText(code).then(()=>{
+    document.getElementById('copy-btn').textContent='✓ Copiado correctamente';
+    setTimeout(()=>{document.getElementById('copy-btn').textContent='Copiar código de resultado';},2500);
+  }).catch(()=>{
+    document.getElementById('result-code').select && document.getElementById('result-code').select();
+    alert('Selecciona el código y cópialo manualmente (Ctrl+C)');
+  });
+}
+
+function restart(){
+  selChar_id='';
+  document.querySelectorAll('.char-card').forEach(c=>c.classList.remove('sel'));
+  document.getElementById('start-btn').disabled=true;
+  show('s-reg');
+}
+</script>
+</body>
+</html>
